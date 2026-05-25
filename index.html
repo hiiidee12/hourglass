@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HourGlass — Timezone Meeting Planner</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⏳</text></svg>">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Header -->
+  <header class="header">
+    <div class="header-inner">
+      <div class="logo">
+        <span class="logo-icon">⏳</span>
+        <h1>HourGlass</h1>
+        <span class="tagline">Timezone Meeting Planner</span>
+      </div>
+      <div class="header-actions">
+        <span id="clock" class="global-clock"></span>
+        <button id="themeToggle" class="btn-icon" title="Toggle dark mode">
+          <span id="themeIcon">🌙</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="main">
+    <!-- Add Member Form -->
+    <section class="add-section">
+      <div class="add-form">
+        <div class="form-row">
+          <div class="form-group">
+            <label for="memberName">Name</label>
+            <input type="text" id="memberName" placeholder="e.g. Sarah" autocomplete="off">
+          </div>
+          <div class="form-group">
+            <label for="memberCity">City / Timezone</label>
+            <select id="memberCity">
+              <option value="">Select a city…</option>
+            </select>
+          </div>
+          <button id="addBtn" class="btn-primary" title="Add member">
+            <span>+</span> Add Member
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Meeting Suggestion -->
+    <section id="suggestionSection" class="suggestion-section hidden">
+      <div class="suggestion-card">
+        <div class="suggestion-icon">🎯</div>
+        <div class="suggestion-body">
+          <h3>Best Meeting Window</h3>
+          <p id="suggestionText"></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Meeting Duration Selector -->
+    <section id="durationSection" class="duration-section hidden">
+      <div class="duration-controls">
+        <label>Meeting Duration:</label>
+        <div class="duration-buttons">
+          <button class="duration-btn active" data-minutes="30">30 min</button>
+          <button class="duration-btn" data-minutes="60">1 hour</button>
+          <button class="duration-btn" data-minutes="90">1.5 hours</button>
+          <button class="duration-btn" data-minutes="120">2 hours</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Timeline Section -->
+    <section id="timelineSection" class="timeline-section">
+      <div id="emptyState" class="empty-state">
+        <div class="empty-icon">🌍</div>
+        <h2>Add your first team member</h2>
+        <p>Select a name and city above to start planning meetings across timezones.</p>
+      </div>
+      <div id="timelineContainer" class="timeline-container hidden">
+        <!-- Hour labels -->
+        <div class="timeline-header">
+          <div class="timeline-label-col"></div>
+          <div class="timeline-hours" id="timelineHours"></div>
+        </div>
+        <!-- Timeline rows rendered by JS -->
+        <div id="timelineRows"></div>
+        <!-- Meeting selection overlay -->
+        <div id="selectionOverlay" class="selection-overlay hidden"></div>
+      </div>
+    </section>
+
+    <!-- Selection Info -->
+    <section id="selectionInfo" class="selection-info hidden">
+      <div class="selection-card">
+        <span class="selection-icon">📅</span>
+        <div>
+          <strong>Selected Meeting Time</strong>
+          <p id="selectionDetails"></p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <p>⏳ HourGlass — Built for distributed teams · <a href="https://github.com/hiiidee12/hourglass" target="_blank">GitHub</a></p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
